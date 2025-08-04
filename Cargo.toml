@@ -1,0 +1,56 @@
+[package]
+name = "ai-trading-system"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+# Async runtime
+tokio = { version = "1.0", features = ["full"] }
+
+# HTTP client for API calls
+reqwest = { version = "0.11", features = ["json"] }
+yahoo_finance_api = "2.0"  # Yahoo Finance API
+
+# Serialization
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+
+# Date/time handling
+chrono = { version = "0.4", features = ["serde"] }
+
+# Data manipulation
+polars = { version = "0.35", features = ["lazy", "csv", "parquet", "strings", "temporal"] }
+
+# Error handling
+anyhow = "1.0"
+thiserror = "1.0"
+
+# Logging
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+
+# Math and statistics
+statrs = "0.16"
+
+# Configuration
+config = "0.13"
+
+# Testing utilities
+tokio-test = "0.4"
+
+[dev-dependencies]
+# Additional testing tools
+approx = "0.5"  # For floating point comparisons in tests
+tempfile = "3.0"  # For temporary files in tests
+
+[[bin]]
+name = "data_collector"
+path = "src/bin/data_collector.rs"
+
+[[bin]]
+name = "improved_data_collector"
+path = "src/bin/improved_data_collector.rs"
+
+[[bin]]
+name = "backtester"
+path = "src/bin/backtester.rs"
